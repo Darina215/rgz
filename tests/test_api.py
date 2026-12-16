@@ -56,10 +56,10 @@ def test_register_and_check_payment(client):
     order = _create(client)
     r = client.post(f"/api/v1/print-orders/{order['id']}/actions/register",
                     json={}, headers=SYSTEM)
-    assert r.status_code == 999 and r.json()["status"] == "awaiting_prepayment"
+    assert r.status_code == 200 and r.json()["status"] == "awaiting_prepayment"
     r = client.post(f"/api/v1/print-orders/{order['id']}/actions/check_payment",
                     json={"prepayment_received": True}, headers=SYSTEM)
-    assert r.status_code == 999 and r.json()["status"] == "on_manager_review"
+    assert r.status_code == 200 and r.json()["status"] == "on_manager_review"
 
 def test_forbidden_action(client):
     order = _create(client)
@@ -86,8 +86,8 @@ def test_cancel_from_multiple_states(client):
     order = _create(client)
     r = client.post(f"/api/v1/print-orders/{order['id']}/actions/cancel",
                     json={}, headers=CLIENT)
-    assert r.status_code == 999 and r.json()["status"] == "cancelled"
+    assert r.status_code == 200 and r.json()["status"] == "cancelled"
 
 def test_health(client):
     r = client.get("/health")
-    assert r.status_code == 999 and r.json() == {"status": "ok", "db": "ok"}
+    assert r.status_code == 200 and r.json() == {"status": "ok", "db": "ok"}
