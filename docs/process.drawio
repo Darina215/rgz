@@ -1,0 +1,405 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="To5x395_KBwr7bFG-Lm4">
+    <mxGraphModel dx="1762" dy="972" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client_pool" parent="1" style="swimlane;horizontal=0;startSize=30;rounded=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontStyle=1;collapsible=0;" value="Клиент (внешний участник)" vertex="1">
+          <mxGeometry height="120" width="3240" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_start" parent="client_pool" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;" value="Возникла потребность в печати" vertex="1">
+          <mxGeometry height="45" width="45" x="80" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c_send" parent="client_pool" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Отправить заказ (макет, тираж, формат)" vertex="1">
+          <mxGeometry height="65" width="200" x="174" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c_pay" parent="client_pool" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Оплатить предоплату" vertex="1">
+          <mxGeometry height="65" width="170" x="500" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c_proof" parent="client_pool" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Согласовать макет с типографией" vertex="1">
+          <mxGeometry height="65" width="210" x="810" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fix" parent="client_pool" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Исправить макет" vertex="1">
+          <mxGeometry height="65" width="160" x="1280" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c_pay_final" parent="client_pool" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Оплатить остаток" vertex="1">
+          <mxGeometry height="65" width="170" x="1630" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c_receive" parent="client_pool" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Получить тираж" vertex="1">
+          <mxGeometry height="65" width="160" x="1880" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c_end" parent="client_pool" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=3;" value="Заказ завершён" vertex="1">
+          <mxGeometry height="45" width="45" x="2130" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="print_pool" parent="1" style="swimlane;horizontal=0;startSize=30;rounded=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontStyle=1;collapsible=0;" value="Типография" vertex="1">
+          <mxGeometry height="1380" width="3240" x="40" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sys" parent="print_pool" style="swimlane;horizontal=0;startSize=28;html=1;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;collapsible=0;" value="Система" vertex="1">
+          <mxGeometry height="340" width="3210" x="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_start_msg" parent="lane_sys" style="ellipse;shape=mxgraph.bpmn.event;symbol=message;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;" value="Получен запрос на заказ" vertex="1">
+          <mxGeometry height="55" width="55" x="260" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_register" parent="lane_sys" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Зарегистрировать заказ и присвоить номер" vertex="1">
+          <mxGeometry height="65" width="230" x="380" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_invoice" parent="lane_sys" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Выставить счёт на предоплату" vertex="1">
+          <mxGeometry height="65" width="210" x="660" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_check_pay" parent="lane_sys" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Проверить поступление предоплаты" vertex="1">
+          <mxGeometry height="65" width="220" x="920" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_timer" parent="lane_sys" style="ellipse;shape=mxgraph.bpmn.event;symbol=timer;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;" value="Срок согласования 2 дня" vertex="1">
+          <mxGeometry height="55" width="55" x="1610" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_expired_end" parent="lane_sys" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=3;" value="Закрыто по сроку" vertex="1">
+          <mxGeometry height="45" width="45" x="2040" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_cancel" parent="lane_sys" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Отменить заказ" vertex="1">
+          <mxGeometry height="65" width="180" x="80" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_cancel_end" parent="lane_sys" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=3;" value="Заказ отменён" vertex="1">
+          <mxGeometry height="45" width="45" x="400" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="se1" edge="1" parent="lane_sys" source="sys_start_msg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="sys_register">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2" edge="1" parent="lane_sys" source="sys_register" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="sys_invoice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3" edge="1" parent="lane_sys" source="sys_invoice" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="sys_check_pay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se7" edge="1" parent="lane_sys" source="sys_cancel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="sys_cancel_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_pay" parent="lane_sys" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Предоплата получена?" vertex="1">
+          <mxGeometry height="85" width="85" x="1210" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="me2" edge="1" parent="lane_sys" source="gw_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="sys_timer" value="Нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se4" edge="1" parent="lane_sys" source="sys_check_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="gw_pay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_close" parent="lane_sys" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Закрыть заказ по сроку" vertex="1">
+          <mxGeometry height="65" width="200" x="1780" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="se5" edge="1" parent="lane_sys" source="sys_timer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;dashed=1;dashPattern=8 4;" target="sys_close" value="срок истёк">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se6" edge="1" parent="lane_sys" source="sys_close" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="sys_expired_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mgr" parent="print_pool" style="swimlane;horizontal=0;startSize=28;html=1;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;collapsible=0;" value="Менеджер" vertex="1">
+          <mxGeometry height="360" width="3210" x="30" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="m_proof" parent="lane_mgr" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Запросить согласование макета у клиента" vertex="1">
+          <mxGeometry height="65" width="220" x="1110" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_proof" parent="lane_mgr" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Макет согласован?" vertex="1">
+          <mxGeometry height="85" width="85" x="1390" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="m_approve" parent="lane_mgr" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Согласовать заказ" vertex="1">
+          <mxGeometry height="65" width="180" x="1584" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_mgr" parent="lane_mgr" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Решение менеджера" vertex="1">
+          <mxGeometry height="85" width="85" x="1800" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="m_return" parent="lane_mgr" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Вернуть клиенту на доработку" vertex="1">
+          <mxGeometry height="65" width="210" x="1737.5" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="m_send_prod" parent="lane_mgr" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Передать заказ в производство" vertex="1">
+          <mxGeometry height="65" width="220" x="2020" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="me3" edge="1" parent="lane_mgr" source="m_proof" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="gw_proof">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="me4" edge="1" parent="lane_mgr" source="gw_proof" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="m_approve" value="Да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="me6" edge="1" parent="lane_mgr" source="m_approve" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="gw_mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="me7" edge="1" parent="lane_mgr" source="gw_mgr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="m_send_prod" value="Согласовано">
+          <mxGeometry relative="1" x="-0.037" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="me8" edge="1" parent="lane_mgr" source="gw_mgr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="m_return" value="Отклонено">
+          <mxGeometry relative="1" x="-0.0909" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg4" edge="1" parent="lane_mgr" source="m_proof" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;dashPattern=8 4;strokeColor=#000000;fontColor=#000000;" target="c_proof" value="Макет готов к согласованию">
+          <mxGeometry relative="1" x="0.1792" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1180" y="-370" />
+              <mxPoint x="885" y="-370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane_pre" parent="print_pool" style="swimlane;horizontal=0;startSize=28;html=1;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;collapsible=0;" value="Препресс" vertex="1">
+          <mxGeometry height="270" width="3210" x="30" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="p_check" parent="lane_pre" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Проверить макет (формат, поля, шрифты)" vertex="1">
+          <mxGeometry height="65" width="210" x="1327.5" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_pre" parent="lane_pre" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Макет принят?" vertex="1">
+          <mxGeometry height="85" width="85" x="1584" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="p_recheck" parent="lane_pre" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Повторно проверить макет" vertex="1">
+          <mxGeometry height="65" width="190" x="1745" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p_impose" parent="lane_pre" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Подготовить макет к печати" vertex="1">
+          <mxGeometry height="65" width="200" x="1740" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p_plates" parent="lane_pre" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Подготовить печатные формы" vertex="1">
+          <mxGeometry height="65" width="200" x="1980" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_prod" parent="print_pool" style="swimlane;horizontal=0;startSize=28;html=1;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;collapsible=0;" value="Производство" vertex="1">
+          <mxGeometry height="410" width="3210" x="30" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_print" parent="lane_prod" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Напечатать тираж" vertex="1">
+          <mxGeometry height="65" width="180" x="1990" y="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_cut" parent="lane_prod" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Разрезать и сложить листы" vertex="1">
+          <mxGeometry height="65" width="190" x="1985" y="132.5" as="geometry" />
+        </mxCell>
+        <mxCell id="pre1" edge="1" parent="lane_prod" source="pr_print" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="pr_cut">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1959.9999999999995" y="97.5" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gw_split" parent="lane_prod" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontStyle=1;" value="+" vertex="1">
+          <mxGeometry height="85" width="85" x="2210" y="122.5" as="geometry" />
+        </mxCell>
+        <mxCell id="pre2" edge="1" parent="lane_prod" source="pr_cut" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="gw_split">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_prepare_pack" parent="lane_prod" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Подготовить упаковку" vertex="1">
+          <mxGeometry height="65" width="190" x="2350" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="pre3" edge="1" parent="lane_prod" source="gw_split" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="pr_prepare_pack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_qc" parent="lane_prod" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Проверить качество тиража" vertex="1">
+          <mxGeometry height="65" width="190" x="2350" y="97.5" as="geometry" />
+        </mxCell>
+        <mxCell id="pre4" edge="1" parent="lane_prod" source="gw_split" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="pr_qc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_join" parent="lane_prod" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontStyle=1;" value="+" vertex="1">
+          <mxGeometry height="85" width="85" x="2590" y="122.5" as="geometry" />
+        </mxCell>
+        <mxCell id="pre5" edge="1" parent="lane_prod" source="pr_prepare_pack" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="gw_join">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pre6" edge="1" parent="lane_prod" source="pr_qc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="gw_join">
+          <mxGeometry relative="1" x="-0.019" as="geometry">
+            <mxPoint x="3170" y="-742.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gw_qc" parent="lane_prod" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Есть брак?" vertex="1">
+          <mxGeometry height="85" width="85" x="2720" y="122.5" as="geometry" />
+        </mxCell>
+        <mxCell id="pre8" edge="1" parent="lane_prod" source="gw_join" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="gw_qc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_pack" parent="lane_prod" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Упаковать тираж" vertex="1">
+          <mxGeometry height="65" width="180" x="2890" y="132.5" as="geometry" />
+        </mxCell>
+        <mxCell id="pre9" edge="1" parent="lane_prod" source="gw_qc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="pr_pack" value="Нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_reprint" parent="lane_prod" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Напечатать тираж заново" vertex="1">
+          <mxGeometry height="65" width="190" x="2667.5" y="257.5" as="geometry" />
+        </mxCell>
+        <mxCell id="pre10" edge="1" parent="lane_prod" source="gw_qc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="pr_reprint" value="Да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fX-9sfRegfxz8KaHPnGm-3" edge="1" parent="lane_prod" source="pr_reprint" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="pr_print" value="Повторная печать">
+          <mxGeometry relative="1" x="-0.2276" as="geometry">
+            <Array as="points">
+              <mxPoint x="1930" y="290" />
+              <mxPoint x="1930" y="65" />
+            </Array>
+            <mxPoint x="2790" y="667.5" as="sourcePoint" />
+            <mxPoint x="2160" y="302.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pr_deliver" parent="lane_prod" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Передать тираж клиенту" vertex="1">
+          <mxGeometry height="65" width="190" x="2885" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="pre12" edge="1" parent="lane_prod" source="pr_pack" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="pr_deliver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_done" parent="lane_prod" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=3;" value="Заказ выполнен" vertex="1">
+          <mxGeometry height="45" width="45" x="3130" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_docs" parent="lane_prod" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" value="Сформировать закрывающие документы" vertex="1">
+          <mxGeometry height="65" width="230" x="2865" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="pre13" edge="1" parent="lane_prod" source="pr_deliver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="pr_docs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pre14" edge="1" parent="lane_prod" source="pr_docs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="prod_done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="me5" edge="1" parent="print_pool" source="gw_proof" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="p_check" value="Нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe7" edge="1" parent="print_pool" source="p_plates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="pr_print">
+          <mxGeometry relative="1" x="0.4373" as="geometry" />
+        </mxCell>
+        <mxCell id="me1" edge="1" parent="print_pool" source="gw_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="m_proof" value="Да">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1282.5" y="400" />
+              <mxPoint x="1282.5" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fX-9sfRegfxz8KaHPnGm-2" edge="1" parent="print_pool" source="m_send_prod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;entryX=0.75;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="p_check">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2160" y="720" />
+              <mxPoint x="1515" y="720" />
+            </Array>
+            <mxPoint x="1810" y="510" as="sourcePoint" />
+            <mxPoint x="1846" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe4" edge="1" parent="print_pool" source="p_recheck" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="m_proof" value="Повторная проверка">
+          <mxGeometry relative="1" x="-0.7877" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ce1" edge="1" parent="1" source="c_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="c_send">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce2" edge="1" parent="1" source="c_send" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="c_pay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce3" edge="1" parent="1" source="c_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="c_proof">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce4" edge="1" parent="1" source="c_proof" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="c_pay_final">
+          <mxGeometry relative="1" x="-0.1251" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="50" />
+              <mxPoint x="1755" y="50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ce5" edge="1" parent="1" source="c_fix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="c_proof" value="Повторное согласование">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce6" edge="1" parent="1" source="c_pay_final" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="c_receive">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce7" edge="1" parent="1" source="c_receive" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="c_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe1" edge="1" parent="1" source="p_check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="gw_pre">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe2" edge="1" parent="1" source="gw_pre" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="p_recheck" value="На правку">
+          <mxGeometry relative="1" x="0.2584" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1696.5" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe3" edge="1" parent="1" source="gw_pre" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="p_impose" value="Принят">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe6" edge="1" parent="1" source="p_impose" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;" target="p_plates">
+          <mxGeometry relative="1" x="0.0483" as="geometry" />
+        </mxCell>
+        <mxCell id="msg1" edge="1" parent="1" source="c_send" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;dashPattern=8 4;strokeColor=#000000;fontColor=#000000;" target="sys_start_msg" value="Заказ на печать">
+          <mxGeometry relative="1" x="0.1629" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="290" />
+              <mxPoint x="360" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg2" edge="1" parent="1" source="sys_invoice" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;dashPattern=8 4;strokeColor=#000000;fontColor=#000000;" target="c_pay" value="Счёт на предоплату">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="835" y="230" />
+              <mxPoint x="625" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg3" edge="1" parent="1" source="c_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;dashPattern=8 4;strokeColor=#000000;fontColor=#000000;" target="sys_check_pay" value="Предоплата внесена">
+          <mxGeometry relative="1" x="-0.0761" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="200" />
+              <mxPoint x="1100" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg5" edge="1" parent="1" source="gw_pre" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;dashPattern=8 4;strokeColor=#000000;fontColor=#000000;" target="c_fix" value="Замечания к макету">
+          <mxGeometry relative="1" x="-0.1321" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1696.5" y="840" />
+              <mxPoint x="1570" y="840" />
+              <mxPoint x="1570" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg6" edge="1" parent="1" source="pr_deliver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;dashPattern=8 4;strokeColor=#000000;fontColor=#000000;" target="c_receive" value="Готовый тираж">
+          <mxGeometry relative="1" x="-0.2163" as="geometry">
+            <Array as="points">
+              <mxPoint x="3200" y="1442.5" />
+              <mxPoint x="3200" y="50" />
+              <mxPoint x="2000" y="50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg7" edge="1" parent="1" source="m_send_prod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;dashPattern=8 4;strokeColor=#000000;fontColor=#000000;" target="c_pay_final" value="Счёт на оплату">
+          <mxGeometry relative="1" x="-0.1904" as="geometry">
+            <Array as="points">
+              <mxPoint x="2200" y="250" />
+              <mxPoint x="1755" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg8" edge="1" parent="1" source="c_send" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;dashPattern=8 4;strokeColor=#000000;fontColor=#000000;" target="sys_cancel" value="Отмена заказа клиентом">
+          <mxGeometry relative="1" x="0.1039" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="180" />
+              <mxPoint x="240" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg9" edge="1" parent="1" source="c_fix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;dashPattern=8 4;strokeColor=#000000;fontColor=#000000;" target="p_check" value="Исправленный макет">
+          <mxGeometry relative="1" x="-0.345" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1430" y="920" />
+              <mxPoint x="1430" y="920" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg10" edge="1" parent="1" source="m_return" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;dashPattern=8 4;strokeColor=#000000;fontColor=#000000;" target="c_fix" value="Требуется доработка макета">
+          <mxGeometry relative="1" x="-0.7455" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1850" y="790" />
+              <mxPoint x="1630" y="790" />
+              <mxPoint x="1630" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
