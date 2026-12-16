@@ -18,3 +18,4 @@ curl http://localhost:8000/health
 
 Роли: client, manager, prepress, production, system.
 Передаются в X-Role, имя исполнителя — в X-Actor.
+
